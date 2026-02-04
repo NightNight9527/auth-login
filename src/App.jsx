@@ -10,6 +10,8 @@ const SocialButton = ({ label, icon, className }) => (
 );
 
 export default function App() {
+  const API_BASE = import.meta.env.VITE_API_BASE || "";
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -17,7 +19,7 @@ export default function App() {
     const password = form.get("password");
 
     try {
-      const response = await fetch("/login", {
+      const response = await fetch(`${API_BASE}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ account, password }),

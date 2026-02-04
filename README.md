@@ -41,12 +41,14 @@ Frontend runs on the Vite dev server (default `http://localhost:5173`).
 
 ## How the Login Works
 - The frontend submits `POST /login`
-- Vite proxies `/login` to `http://localhost:4000`
+- In local dev, Vite proxies `/login` to `http://localhost:4000`
+- In production, set `VITE_API_BASE` to your backend URL
 - Backend validates credentials and returns a mock token
 
 ## Configuration
-- Backend port: `server/server.js` (`PORT`)
+- Backend port: `server/server.js` (`PORT` or `process.env.PORT`)
 - Proxy target: `vite.config.js`
+- Frontend API base: `VITE_API_BASE`
 
 ## Notes
 - This is a demo backend for local development only.
